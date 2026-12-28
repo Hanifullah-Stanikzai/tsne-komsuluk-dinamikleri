@@ -11,7 +11,7 @@ Bu projede t-SNE algoritması NumPy ile adım adım yazıldı. Sonuçlar scikit-
 .
 ├── tsne_project.ipynb    Bütün kod, grafikler ve gözlemler
 ├── grafics/              Projede üretilen grafikler
-├── dataset_554.arff      MNIST verisi (repoda yok, aşağıdaki linkten indirilir)
+├── dataset/              MNIST verisi (repoda yok, aşağıdaki linkten indirilir)
 ├── requirements.txt      Gerekli Python kütüphaneleri
 └── README.md             Bu açıklama
 ```
@@ -34,13 +34,13 @@ Bu projede t-SNE algoritması NumPy ile adım adım yazıldı. Sonuçlar scikit-
    ```
 
 3. MNIST verisini indir: https://www.openml.org/d/554
-   Dosyayı `dataset_554.arff` adıyla notebook ile **aynı klasöre** kaydet.
+   `dataset` adında bir klasör oluştur, dosyayı `dataset/dataset_554.arff` olarak kaydet.
    Dosya büyük olduğu için bu repoda yok. Iris ve Swiss Roll scikit-learn içinde hazır gelir.
 
 4. **Tek komutla** bütün deneyleri ve grafikleri üret:
 
    ```
-   jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 tsne_project.ipynb
+   jupyter nbconvert --to notebook --execute --inplace tsne_project.ipynb
    ```
 
    İstersen notebook'u açıp **Run All** da yapabilirsin.
@@ -79,4 +79,3 @@ Iris'te NumPy ile yazılan t-SNE'nin son KL değeri 0.180, scikit-learn'ün 0.14
 ## Kaynak
 
 L. van der Maaten, G. Hinton, "Visualizing Data using t-SNE," *JMLR*, 9, 2579–2605, 2008.
-
