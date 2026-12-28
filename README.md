@@ -37,24 +37,33 @@ Bu projede t-SNE algoritması NumPy ile adım adım yazıldı. Sonuçlar scikit-
    `dataset` adında bir klasör oluştur, dosyayı `dataset/dataset_554.arff` olarak kaydet.
    Dosya büyük olduğu için bu repoda yok. Iris ve Swiss Roll scikit-learn içinde hazır gelir.
 
-4. Notebook'u aç ve **Run All** yap:
+4. **Tek komutla** bütün deneyleri ve grafikleri üret:
 
    ```
-   jupyter notebook tsne_project.ipynb
+   jupyter nbconvert --to notebook --execute --inplace tsne_project.ipynb
    ```
 
-## Notebook bölümleri
+   İstersen notebook'u açıp **Run All** da yapabilirsin.
 
-1. PCA ile boyut indirgeme
-2. PCA ve t-SNE karşılaştırması
-3. Gauss ile komşuluk olasılığı
-4. Student-t dağılımı ve yığılma (crowding) problemi
-5. KL ıraksaması ve gradyan: çekme ve itme
-6. Perplexity ve sigma, grup boyutu ve uzaklık testi
-7. NumPy ile yazılan t-SNE, animasyon, early exaggeration
-8. Swiss Roll deneyi
-9. MNIST deneyi
-10. Genel sonuç
+Rastgelelik tohumu bütün deneylerde 42'dir. Aynı bilgisayarda ve aynı kütüphane sürümleriyle sonuçlar aynı çıkar. Farklı bilgisayarda yuvarlama farkları yüzünden KL değerleri ve küme uzaklıkları biraz değişebilir.
+
+## Notebook bölümleri ve bildirideki denklemler
+
+| Notebook bölümü | Konu | Bildiri |
+|---|---|---|
+| 1, 2 | PCA ve ilk karşılaştırma | Bölüm I |
+| 3 | Gauss ile komşuluk olasılığı | Denklem (1) |
+| 4 | Student-t ve kuyruk karşılaştırması | Denklem (4), (5), Şekil 1 |
+| 5 | KL ve gradyan: çekme ve itme | Denklem (6), (9) |
+| 6 | Perplexity, sigma ve P matrisi | Denklem (1), (2), (3) |
+| 6.1 | Iris'te perplexity | Bölüm IV |
+| 6.2 | Küme boyutu ve uzaklık | Denklem (11), Şekil 8, Tablo III |
+| 7.1 - 7.4 | NumPy ile t-SNE | Denklem (4), (6), (9), (10), Şekil 3 |
+| 7.5 | Kayıp eğrisi | Denklem (6) |
+| 7.7 | Early exaggeration | Şekil 2, 6 |
+| 7.8 | P ve Q ısı haritası | Şekil 4 |
+| 8, 8.1 | Swiss Roll, kuvvet okları | Şekil 5, 7, Tablo II |
+| 9 | MNIST | Şekil 7, Tablo II |
 
 ## Sonuçlar
 
@@ -65,7 +74,7 @@ Trustworthiness (10 komşu, 1 en iyi):
 | Swiss Roll (1500 nokta) | 0.8578 | 0.9996 |
 | MNIST (3000 resim) | 0.6697 | 0.9299 |
 
-Iris'te NumPy ile yazılan t-SNE'nin son KL değeri 0.165, scikit-learn'ün 0.173.
+Iris'te NumPy ile yazılan t-SNE'nin son KL değeri 0.180, scikit-learn'ün 0.147.
 
 ## Kaynak
 
